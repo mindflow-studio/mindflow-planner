@@ -4,474 +4,668 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0e14">
 <title>Mindflow — Your Personal Space</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root {
-  --purple: #9b83d5;
-  --purple-dark: #765bb5;
-  --lavender: #eee9fa;
-  --bg: #f8f7fc;
-  --white: #ffffff;
-  --text: #302b3d;
-  --muted: #888397;
-  --border: #eeeaf4;
-  --green: #8dbca6;
+  --bg:#0d0e14;
+  --panel:#151720;
+  --panel2:#1b1e29;
+  --border:#292c39;
+  --text:#f1f0f8;
+  --muted:#85899c;
+  --accent:#a78bfa;
+  --accent2:#7960db;
+  --green:#8bcbb0;
+  --radius:18px;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
 }
-button, input, textarea { font: inherit; }
-header {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 17px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+
+.app{
+  display:grid;
+  grid-template-columns:245px 1fr;
+  min-height:100vh;
 }
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  color: var(--purple-dark);
+
+.sidebar{
+  background:#11121a;
+  border-right:1px solid var(--border);
+  padding:30px 19px;
+  display:flex;
+  flex-direction:column;
 }
-.logo span { color: #b5a3df; }
-.header-note { color: var(--muted); font-size: 13px; }
-.container { max-width: 1100px; margin: auto; padding: 30px 18px; }
-.welcome { margin-bottom: 25px; }
-.welcome h1 { font-size: 27px; margin: 0 0 8px; }
-.welcome p { color: var(--muted); margin: 0; }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 14px;
-  margin-bottom: 20px;
+
+.logo{
+  font:800 25px Manrope,sans-serif;
+  letter-spacing:-1px;
+  margin:0 0 45px 8px;
 }
-.stat, .panel {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 19px;
+
+.logo span{color:var(--accent)}
+
+.nav-label{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin:20px 10px 12px;
 }
-.stat small { color: var(--muted); }
-.stat strong { display: block; font-size: 25px; margin-top: 9px; color: var(--purple-dark); }
-.layout {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 17px;
+
+.nav button{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#a4a6b5;
+  padding:13px 12px;
+  text-align:left;
+  border-radius:11px;
+  margin-bottom:5px;
+  transition:.2s;
+  font-size:14px;
 }
-.panel { margin-bottom: 17px; }
-.panel h2 { font-size: 17px; margin: 0 0 15px; }
-.row { display: flex; gap: 8px; }
-input, textarea {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-  background: #fcfbfe;
-  outline: none;
-  color: var(--text);
+
+.nav button:hover,.nav button.active{
+  background:#242332;
+  color:var(--text);
 }
-input:focus, textarea:focus { border-color: var(--purple); }
-button {
-  border: 0;
-  border-radius: 10px;
-  background: var(--purple);
-  color: white;
-  padding: 11px 15px;
-  cursor: pointer;
-  font-weight: 600;
+
+.nav button.active{border-left:3px solid var(--accent)}
+
+.sidebar-bottom{
+  margin-top:auto;
+  padding:15px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
 }
-button:hover { background: var(--purple-dark); }
-ul { padding: 0; margin: 13px 0 0; list-style: none; }
-li {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
+
+.sidebar-bottom p{font-size:12px;color:var(--muted);margin-top:6px}
+
+main{padding:38px 5%;max-width:1400px;width:100%;margin:auto}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:38px;
+  gap:15px;
 }
-li:last-child { border: 0; }
-li span { flex: 1; }
-li.done span { text-decoration: line-through; color: var(--muted); }
-.delete {
-  background: var(--lavender);
-  color: var(--purple-dark);
-  padding: 6px 9px;
+
+.date{font-size:13px;color:var(--muted)}
+.topbar h2{font:700 23px Manrope;margin-top:5px}
+
+.profile{
+  width:42px;height:42px;
+  background:#29243e;
+  border:1px solid #4c3e73;
+  color:#d6c6ff;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:700;
 }
-.progress-bg { height: 9px; background: var(--lavender); border-radius: 20px; overflow: hidden; margin-top: 12px; }
-.progress-fill { height: 100%; width: 0; background: var(--purple); border-radius: 20px; }
-.habit-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); font-size:14px; }
-.habit-item:last-child { border:0; }
-.habit-item input { width:19px; accent-color:var(--purple); }
-.goal-item { background:#f8f5fd; padding:11px; border-radius:10px; margin:8px 0; font-size:14px; }
-.timer { text-align:center; padding:8px; }
-#clock { font-size:43px; font-weight:700; color:var(--purple-dark); margin:12px; }
-.timer button { margin:4px; }
-textarea { min-height:100px; resize:vertical; }
-footer { text-align:center; color:var(--muted); padding:25px; font-size:12px; }
-@media(max-width:700px) {
-  .layout { grid-template-columns:1fr; }
-  .stats { gap:8px; }
-  .stat { padding:13px; }
-  .stat strong { font-size:21px; }
-  .header-note { display:none; }
-  .welcome h1 { font-size:23px; }
+
+.hero{
+  background:linear-gradient(115deg,#27213d,#1c1b2b 60%,#171924);
+  border:1px solid #39304e;
+  padding:32px;
+  border-radius:23px;
+  margin-bottom:25px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:210px;height:210px;
+  border-radius:50%;
+  background:#a78bfa12;
+  right:-45px;top:-80px;
+}
+
+.hero small{color:#c3b3f2;letter-spacing:1px}
+.hero h1{
+  font:800 clamp(25px,4vw,36px) Manrope;
+  margin:13px 0 9px;
+}
+.hero p{color:#b4b0c6;font-size:14px;max-width:480px;line-height:1.7}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:25px;
+}
+
+.stat,.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:21px;
+}
+
+.stat small{color:var(--muted);font-size:12px}
+.stat h2{font:700 29px Manrope;margin:10px 0 3px}
+.stat p{font-size:11px;color:var(--muted)}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:18px;
+}
+
+.card{margin-bottom:18px}
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:19px;
+  gap:10px;
+}
+
+.card h3{font:700 16px Manrope}
+.card-head span{font-size:12px;color:var(--muted)}
+
+.primary{
+  background:var(--accent);
+  color:#171321;
+  border:0;
+  padding:10px 15px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:12px;
+}
+.primary:hover{background:#c1aaff}
+
+.field{
+  width:100%;
+  padding:13px;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
+  margin-bottom:10px;
+}
+.field:focus{border-color:var(--accent)}
+textarea.field{resize:vertical;min-height:110px}
+
+.task{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+.task:last-child{border:0}
+.task input{accent-color:var(--accent);width:17px;height:17px}
+.task-text{font-size:13px;flex:1}
+.task.done .task-text{text-decoration:line-through;color:var(--muted)}
+.delete{
+  background:none;border:0;color:var(--muted);
+  padding:5px;font-size:17px;
+}
+.delete:hover{color:#ed8b9a}
+
+.habit{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.habit:last-child{border:0}
+.habit button{
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--muted);
+  padding:7px 12px;
+  border-radius:9px;
+  font-size:11px;
+}
+.habit button.done{background:#253a34;color:var(--green);border-color:#365e4e}
+
+.goal{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.goal:last-child{border:0}
+.progress{
+  height:6px;
+  background:#292b38;
+  border-radius:10px;
+  margin-top:11px;
+  overflow:hidden;
+}
+.progress div{
+  height:100%;
+  background:var(--accent);
+  border-radius:10px;
+}
+.goal small{color:var(--muted);font-size:11px}
+
+.timer{
+  text-align:center;
+  padding:18px 0;
+}
+.timer h2{
+  font:800 53px Manrope;
+  letter-spacing:2px;
+}
+.timer p{color:var(--muted);font-size:12px;margin:5px 0 20px}
+.timer button{margin:3px}
+
+.page{display:none}
+.page.active{display:block}
+
+.empty{
+  color:var(--muted);
+  font-size:13px;
+  padding:12px 0;
+}
+
+#toast{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:#29243c;
+  border:1px solid #51436d;
+  color:white;
+  padding:13px 18px;
+  border-radius:12px;
+  font-size:13px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:.25s;
+  pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+  .app{grid-template-columns:1fr}
+  .sidebar{padding:13px;position:sticky;top:0;z-index:5}
+  .logo{margin:0 0 10px 5px;font-size:21px}
+  .nav{display:flex;overflow-x:auto;gap:5px}
+  .nav-label,.sidebar-bottom{display:none}
+  .nav button{white-space:nowrap;width:auto;margin:0;padding:10px}
+  main{padding:24px 17px}
+}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .stats{gap:9px}
+  .stat{padding:14px}
+  .stat h2{font-size:23px}
+  .stat small{font-size:10px}
+  .hero{padding:24px}
+  .topbar{margin-bottom:25px}
 }
 </style>
 </head>
+
 <body>
-<header>
-  <div class="logo">mindflow<span>.</span></div>
-  <div class="header-note">Your personal space ✦</div>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">mind<span>flow.</span></div>
+
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" onclick="showPage('home',this)">◈ Overview</button>
+    <button onclick="showPage('tasks',this)">▤ My Tasks</button>
+    <button onclick="showPage('habits',this)">◉ Habits</button>
+    <button onclick="showPage('goals',this)">◇ Goals</button>
+    <button onclick="showPage('focus',this)">◷ Focus Room</button>
+    <button onclick="showPage('journal',this)">✧ Journal</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <strong>Take it slowly.</strong>
+    <p>Small steps are still progress.</p>
+  </div>
+</aside>
+
+<main>
+<header class="topbar">
+  <div>
+    <div class="date" id="date"></div>
+    <h2>Your personal space</h2>
+  </div>
+  <div class="profile">M</div>
 </header>
 
-<main class="container">
-  <section class="welcome">
-    <h1>Good day! ✨</h1>
-    <p>A little progress every day adds up to big results.</p>
-  </section>
+<section id="home" class="page active">
+  <div class="hero">
+    <small>YOUR SPACE · YOUR PACE</small>
+    <h1>Make room for what matters.</h1>
+    <p>A calmer way to organize your thoughts, build meaningful habits and move towards your goals.</p>
+  </div>
 
-  <section class="stats">
-    <div class="stat"><small>Tasks completed</small><strong id="completed">0</strong></div>
-    <div class="stat"><small>Tasks remaining</small><strong id="remaining">0</strong></div>
-    <div class="stat"><small>Daily progress</small><strong id="percent">0%</strong></div>
-  </section>
+  <div class="stats">
+    <div class="stat">
+      <small>Tasks completed</small>
+      <h2 id="completedCount">0</h2>
+      <p>Keep moving forward</p>
+    </div>
+    <div class="stat">
+      <small>Tasks remaining</small>
+      <h2 id="remainingCount">0</h2>
+      <p>One thing at a time</p>
+    </div>
+    <div class="stat">
+      <small>Habits today</small>
+      <h2 id="habitCount">0</h2>
+      <p>Your daily consistency</p>
+    </div>
+  </div>
 
-  <section class="layout">
-    <div>
-      <div class="panel">
-        <h2>✦ Daily Planner</h2>
-        <div class="row">
-          <input id="taskInput" placeholder="Add a task...">
-          <button onclick="addTask()">Add</button>
-        </div>
-        <ul id="taskList"></ul>
-        <div class="progress-bg"><div class="progress-fill" id="progress"></div></div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h3>Today's priorities</h3>
+        <span id="taskSummary">0 tasks</span>
       </div>
-
-      <div class="panel">
-        <h2>♡ My Goals</h2>
-        <div class="row">
-          <input id="goalInput" placeholder="Write a goal...">
-          <button onclick="addGoal()">Add</button>
-        </div>
-        <div id="goalList"></div>
-      </div>
-
-      <div class="panel">
-        <h2>✎ Daily Journal</h2>
-        <textarea id="journal" placeholder="Write down your thoughts..."></textarea>
-        <button onclick="saveJournal()" style="margin-top:9px">Save journal</button>
-        <small id="saved" style="color:var(--green);margin-left:8px"></small>
-      </div>
+      <div id="homeTasks"></div>
+      <button class="primary" onclick="showPage('tasks')">Manage tasks</button>
     </div>
 
     <div>
-      <div class="panel">
-        <h2>♡ Habit Tracker</h2>
-        <div id="habitList"></div>
+      <div class="card">
+        <div class="card-head"><h3>Daily habits</h3><span>Today</span></div>
+        <div id="homeHabits"></div>
       </div>
-
-      <div class="panel timer">
-        <h2>◷ Focus Timer</h2>
-        <p style="color:var(--muted);font-size:13px">Take a moment to focus on what matters.</p>
-        <div id="clock">25:00</div>
-        <button onclick="startTimer()">Start</button>
-        <button onclick="pauseTimer()" style="background:var(--lavender);color:var(--purple-dark)">Pause</button>
-        <button onclick="resetTimer()" style="background:#f1eff5;color:var(--text)">Reset</button>
-      </div>
-
-      <div class="panel">
-        <h2>✧ A little reminder</h2>
-        <p style="color:var(--muted);font-size:14px;line-height:1.7">You don't have to do everything today. Just take one meaningful step.</p>
+      <div class="card">
+        <div class="card-head"><h3>Your goals</h3><span>Keep growing</span></div>
+        <div id="homeGoals"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section id="tasks" class="page">
+  <div class="card">
+    <div class="card-head"><h3>My Tasks</h3><span>Organize your day</span></div>
+    <input class="field" id="taskInput" placeholder="What needs your attention?">
+    <button class="primary" onclick="addTask()">+ Add task</button>
+    <div id="allTasks" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section id="habits" class="page">
+  <div class="card">
+    <div class="card-head"><h3>Habit Tracker</h3><span>Build consistency</span></div>
+    <input class="field" id="habitInput" placeholder="Add a new habit...">
+    <button class="primary" onclick="addHabit()">+ Add habit</button>
+    <div id="allHabits" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section id="goals" class="page">
+  <div class="card">
+    <div class="card-head"><h3>My Goals</h3><span>Think bigger, start smaller</span></div>
+    <input class="field" id="goalInput" placeholder="Write a goal...">
+    <button class="primary" onclick="addGoal()">+ Add goal</button>
+    <div id="allGoals" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section id="focus" class="page">
+  <div class="card">
+    <div class="card-head"><h3>Focus Room</h3><span>One thing at a time</span></div>
+    <div class="timer">
+      <h2 id="timer">25:00</h2>
+      <p id="timerStatus">Ready when you are.</p>
+      <button class="primary" onclick="startTimer()">Start focus</button>
+      <button class="primary" onclick="pauseTimer()">Pause</button>
+      <button class="primary" onclick="resetTimer()">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section id="journal" class="page">
+  <div class="card">
+    <div class="card-head"><h3>Daily Journal</h3><span>Your thoughts matter</span></div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:15px">What is on your mind today?</p>
+    <textarea class="field" id="journalInput" placeholder="Write freely. This space is yours..."></textarea>
+    <button class="primary" onclick="saveJournal()">Save entry</button>
+    <div id="journalMessage" style="margin-top:15px;color:var(--green);font-size:12px"></div>
+  </div>
+</section>
+
 </main>
+</div>
 
-<footer>Made with care · Mindflow © 2026</footer>
+<div id="toast"></div>
 
 <script>
-const KEY = "mindflow_dashboard_v2";
-const todayKey = () => {
-  const d = new Date();
-  return d.getFullYear() + "-" +
-    String(d.getMonth()+1).padStart(2,"0") + "-" +
-    String(d.getDate()).padStart(2,"0");
+const getData = (key, fallback) => {
+  try {
+    const value = localStorage.getItem('mf_' + key);
+    return value ? JSON.parse(value) : fallback;
+  } catch(e) { return fallback; }
 };
-let data = {};
-try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { data = {}; }
-if (!Array.isArray(data.tasks)) data.tasks = [];
-if (!Array.isArray(data.goals)) data.goals = [];
-if (!data.habits || data.habitDate !== todayKey()) {
-  data.habits = [false,false,false,false];
-  data.habitDate = todayKey();
-}
-function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
 
-function renderTasks() {
-  const list = document.getElementById("taskList");
-  list.innerHTML = "";
-  data.tasks.forEach((task,i) => {
-    const li = document.createElement("li");
-    if(task.done) li.className = "done";
-    const check = document.createElement("input");
-    check.type = "checkbox";
-    check.checked = task.done;
-    check.addEventListener("change", () => {
-      data.tasks[i].done = check.checked; save(); renderTasks();
-    });
-    const span = document.createElement("span");
-    span.textContent = task.text;
-    const del = document.createElement("button");
-    del.className = "delete";
-    del.textContent = "×";
-    del.onclick = () => { data.tasks.splice(i,1); save(); renderTasks(); };
-    li.append(check,span,del);
-    list.appendChild(li);
-  });
-  const done = data.tasks.filter(t=>t.done).length;
-  const total = data.tasks.length;
-  document.getElementById("completed").textContent = done;
-  document.getElementById("remaining").textContent = total-done;
-  const pct = total ? Math.round(done/total*100) : 0;
-  document.getElementById("percent").textContent = pct+"%";
-  document.getElementById("progress").style.width = pct+"%";
-}
-function addTask() {
-  const input = document.getElementById("taskInput");
-  const value = input.value.trim();
-  if(!value) return;
-  data.tasks.push({text:value,done:false});
-  input.value = ""; save(); renderTasks();
-}
-document.getElementById("taskInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter") addTask();
-});
+const save = (key,value) => {
+  localStorage.setItem('mf_' + key,JSON.stringify(value));
+};
 
-function renderGoals() {
-  const list = document.getElementById("goalList");
-  list.innerHTML = "";
-  data.goals.forEach((goal,i)=>{
-    const item = document.createElement("div");
-    item.className = "goal-item";
-    const span = document.createElement("span");
-    span.textContent = "✧ " + goal;
-    const del = document.createElement("button");
-    del.className = "delete";
-    del.textContent = "×";
-    del.style.float = "right";
-    del.onclick = ()=>{data.goals.splice(i,1);save();renderGoals();};
-    item.append(span,del);
-    list.appendChild(item);
-  });
-}
-function addGoal() {
-  const input = document.getElementById("goalInput");
-  if(!input.value.trim()) return;
-  data.goals.push(input.value.trim());
-  input.value="";save();renderGoals();
-}
-document.getElementById("goalInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter") addGoal();
-});
+let tasks = getData('tasks',[]);
+let habits = getData('habits',[
+  {id:1,name:'Read for 20 minutes',done:false},
+  {id:2,name:'Practice English',done:false},
+  {id:3,name:'Take a mindful break',done:false}
+]);
+let goals = getData('goals',[]);
+let journal = getData('journal','');
 
-const habitNames = ["Read or learn","Move your body","Practice English","Plan tomorrow"];
-function renderHabits() {
-  const list = document.getElementById("habitList");
-  list.innerHTML = "";
-  habitNames.forEach((name,i)=>{
-    const item = document.createElement("div");
-    item.className="habit-item";
-    const label=document.createElement("label");
-    label.textContent=name;
-    const check=document.createElement("input");
-    check.type="checkbox";
-    check.checked=data.habits[i];
-    check.onchange=()=>{data.habits[i]=check.checked;save();};
-    item.append(label,check);
-    list.appendChild(item);
-  });
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  render();
 }
 
-function saveJournal() {
-  localStorage.setItem("mindflow_journal_"+todayKey(),document.getElementById("journal").value);
-  document.getElementById("saved").textContent="Saved ✓";
+function toast(message){
+  const el=document.getElementById('toast');
+  el.textContent=message;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2200);
 }
-document.getElementById("journal").value =
-  localStorage.getItem("mindflow_journal_"+todayKey()) || "";
 
-let seconds=25*60, timer=null;
-function showClock() {
-  document.getElementById("clock").textContent =
-    String(Math.floor(seconds/60)).padStart(2,"0")+":"+
-    String(seconds%60).padStart(2,"0");
+function addTask(){
+  const input=document.getElementById('taskInput');
+  if(!input.value.trim())return;
+  tasks.push({id:Date.now(),text:input.value.trim(),done:false});
+  input.value='';
+  save('tasks',tasks);
+  render();
+  toast('Task added');
 }
-function startTimer() {
-  if(timer) return;
-  timer=setInterval(()=>{
-    if(seconds>0){seconds--;showClock();}
-    else {clearInterval(timer);timer=null;alert("Focus session complete!");}
+
+function toggleTask(id){
+  tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+  save('tasks',tasks);
+  render();
+}
+
+function deleteTask(id){
+  tasks=tasks.filter(t=>t.id!==id);
+  save('tasks',tasks);
+  render();
+}
+
+function taskHTML(t){
+  return `<div class="task ${t.done?'done':''}">
+    <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
+    <span class="task-text">${escapeHTML(t.text)}</span>
+    <button class="delete" onclick="deleteTask(${t.id})">×</button>
+  </div>`;
+}
+
+function addHabit(){
+  const input=document.getElementById('habitInput');
+  if(!input.value.trim())return;
+  habits.push({id:Date.now(),name:input.value.trim(),done:false});
+  input.value='';
+  save('habits',habits);
+  render();
+  toast('Habit added');
+}
+
+function toggleHabit(id){
+  habits=habits.map(h=>h.id===id?{...h,done:!h.done}:h);
+  save('habits',habits);
+  render();
+}
+
+function deleteHabit(id){
+  habits=habits.filter(h=>h.id!==id);
+  save('habits',habits);
+  render();
+}
+
+function habitHTML(h){
+  return `<div class="habit">
+    <span style="font-size:13px">${escapeHTML(h.name)}</span>
+    <div>
+      <button class="${h.done?'done':''}" onclick="toggleHabit(${h.id})">${h.done?'✓ Done':'Mark done'}</button>
+      <button onclick="deleteHabit(${h.id})">×</button>
+    </div>
+  </div>`;
+}
+
+function addGoal(){
+  const input=document.getElementById('goalInput');
+  if(!input.value.trim())return;
+  goals.push({id:Date.now(),name:input.value.trim(),progress:0});
+  input.value='';
+  save('goals',goals);
+  render();
+  toast('Goal added');
+}
+
+function changeGoal(id,amount){
+  goals=goals.map(g=>g.id===id?{...g,progress:Math.max(0,Math.min(100,g.progress+amount))}:g);
+  save('goals',goals);
+  render();
+}
+
+function deleteGoal(id){
+  goals=goals.filter(g=>g.id!==id);
+  save('goals',goals);
+  render();
+}
+
+function goalHTML(g){
+  return `<div class="goal">
+    <div style="display:flex;justify-content:space-between;gap:8px">
+      <strong style="font-size:13px">${escapeHTML(g.name)}</strong>
+      <small>${g.progress}%</small>
+    </div>
+    <div class="progress"><div style="width:${g.progress}%"></div></div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <button class="primary" onclick="changeGoal(${g.id},10)">+10%</button>
+      <button class="primary" onclick="changeGoal(${g.id},-10)">-10%</button>
+      <button class="delete" onclick="deleteGoal(${g.id})">Delete</button>
+    </div>
+  </div>`;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function saveJournal(){
+  journal=document.getElementById('journalInput').value;
+  save('journal',journal);
+  document.getElementById('journalMessage').textContent='Your entry has been saved.';
+}
+
+function render(){
+  document.getElementById('allTasks').innerHTML=
+    tasks.map(taskHTML).join('')||'<p class="empty">No tasks yet. Add your first task.</p>';
+
+  document.getElementById('homeTasks').innerHTML=
+    tasks.slice(0,5).map(taskHTML).join('')||'<p class="empty">Your day is open. Add a task when ready.</p>';
+
+  document.getElementById('allHabits').innerHTML=
+    habits.map(habitHTML).join('')||'<p class="empty">Start with one small habit.</p>';
+
+  document.getElementById('homeHabits').innerHTML=
+    habits.map(habitHTML).join('')||'<p class="empty">No habits added yet.</p>';
+
+  document.getElementById('allGoals').innerHTML=
+    goals.map(goalHTML).join('')||'<p class="empty">Your goals will appear here.</p>';
+
+  document.getElementById('homeGoals').innerHTML=
+    goals.slice(0,3).map(goalHTML).join('')||'<p class="empty">Give your dreams a place to grow.</p>';
+
+  document.getElementById('completedCount').textContent=tasks.filter(t=>t.done).length;
+  document.getElementById('remainingCount').textContent=tasks.filter(t=>!t.done).length;
+  document.getElementById('habitCount').textContent=habits.filter(h=>h.done).length+'/'+habits.length;
+  document.getElementById('taskSummary').textContent=tasks.length+' tasks';
+}
+
+const now=new Date();
+document.getElementById('date').textContent=
+  now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+
+document.getElementById('journalInput').value=journal;
+
+let seconds=25*60;
+let interval=null;
+
+function updateTimer(){
+  document.getElementById('timer').textContent=
+    String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+    String(seconds%60).padStart(2,'0');
+}
+
+function startTimer(){
+  if(interval)return;
+  document.getElementById('timerStatus').textContent='You are in your focus session.';
+  interval=setInterval(()=>{
+    if(seconds>0){
+      seconds--;
+      updateTimer();
+    }else{
+      pauseTimer();
+      document.getElementById('timerStatus').textContent='Focus session complete. Take a break.';
+      toast('Focus session complete!');
+    }
   },1000);
 }
-function pauseTimer(){clearInterval(timer);timer=null;}
-function resetTimer(){pauseTimer();seconds=25*60;showClock();}
 
-renderTasks();
-renderGoals();
-renderHabits();
-showClock();
+function pauseTimer(){
+  clearInterval(interval);
+  interval=null;
+  document.getElementById('timerStatus').textContent='Session paused.';
+}
+
+function resetTimer(){
+  pauseTimer();
+  seconds=25*60;
+  updateTimer();
+  document.getElementById('timerStatus').textContent='Ready when you are.';
+}
+
+render();
 </script>
- <style>
-.smart-planning {
-  background: #fff;
-  border: 1px solid #e8e0f5;
-  border-radius: 20px;
-  padding: 22px;
-  margin: 24px 0;
-  color: #383047;
-}
-.smart-planning h2 {
-  color: #765bb5;
-}
-.smart-planning label {
-  display: block;
-  margin: 16px 0 7px;
-  font-weight: 600;
-}
-.smart-planning input,
-.smart-planning select,
-.smart-planning textarea {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ded5ed;
-  border-radius: 10px;
-  background: #faf9fd;
-  font: inherit;
-}
-.smart-planning textarea {
-  min-height: 100px;
-}
-.smart-planning button {
-  width: 100%;
-  margin-top: 18px;
-  padding: 13px;
-  border: 0;
-  border-radius: 12px;
-  background: #8f78c5;
-  color: white;
-  font-weight: 600;
-}
-#mindflow-plan-result {
-  margin-top: 20px;
-}
-.mf-plan-item {
-  background: #f5f1fc;
-  padding: 12px;
-  border-radius: 10px;
-  margin: 10px 0;
-}
-</style>
-
-<section class="smart-planning" id="smart-planning">
-  <h2>✦ Smart Planning</h2>
-  <p>Create a daily plan based on your available time and energy.</p>
-
-  <label for="mf-time">Available time (minutes)</label>
-  <input id="mf-time" type="number" min="15" max="1440" value="120">
-
-  <label for="mf-energy">Your energy level</label>
-  <select id="mf-energy">
-    <option value="high">High energy</option>
-    <option value="medium" selected>Medium energy</option>
-    <option value="low">Low energy</option>
-  </select>
-
-  <label for="mf-tasks">Your tasks (one per line)</label>
-  <textarea id="mf-tasks" placeholder="Study English&#10;Read a book&#10;Finish a project"></textarea>
-
-  <button type="button" id="mf-generate">Generate My Plan ✦</button>
-
-  <div id="mindflow-plan-result"></div>
-</section><script>
-(function () {
-  const button = document.getElementById("mf-generate");
-  if (!button) return;
-
-  button.addEventListener("click", function () {
-    const time = Number(document.getElementById("mf-time").value);
-    const energy = document.getElementById("mf-energy").value;
-    const tasks = document.getElementById("mf-tasks").value
-      .split("\n")
-      .map(task => task.trim())
-      .filter(Boolean);
-
-    const result = document.getElementById("mindflow-plan-result");
-    result.replaceChildren();
-
-    if (!Number.isFinite(time) || time < 15 || time > 1440) {
-      result.textContent = "Enter a time between 15 and 1440 minutes.";
-      return;
-    }
-
-    if (tasks.length === 0) {
-      result.textContent = "Please add at least one task.";
-      return;
-    }
-
-    const focus = energy === "high" ? 40 :
-                  energy === "medium" ? 30 : 20;
-    let remaining = time;
-    let count = 0;
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Your daily plan ✦";
-    result.appendChild(heading);
-
-    tasks.forEach((task, index) => {
-      if (remaining < 10) return;
-
-      const duration = Math.min(focus, remaining);
-      const item = document.createElement("div");
-      item.className = "mf-plan-item";
-
-      const title = document.createElement("strong");
-      title.textContent = (index + 1) + ". " + task;
-
-      const detail = document.createElement("p");
-      detail.textContent = "Focus time: " + duration + " minutes";
-
-      item.appendChild(title);
-      item.appendChild(detail);
-      result.appendChild(item);
-
-      remaining -= duration;
-      count++;
-
-      if (remaining >= 5 && index < tasks.length - 1) {
-        const pause = document.createElement("p");
-        pause.textContent = "☕ Take a 5-minute break.";
-        result.appendChild(pause);
-        remaining -= 5;
-      }
-    });
-
-    if (count === 0) {
-      result.textContent = "Please add more available time.";
-      return;
-    }
-
-    const note = document.createElement("p");
-    note.textContent = "You have " + remaining + " minutes left.";
-    result.appendChild(note);
-  });
-})();
-</script> 
 </body>
 </html>
