@@ -589,18 +589,34 @@ let habits = getData('habits',[
 let goals = getData('goals',[]);
 let journal = getData('journal','');
 
+fhttps://github.com/mindflow-studio/mindflow-planner
+
 function showPage(id,button){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
   const page=document.getElementById(id);
   if(!page)return;
+
   page.classList.add('active');
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  if(button) button.classList.add('active');
-  else {
-    const navButton=document.querySelector('.nav button[onclick*="showPage(\\''+id+'\\'"]');
-    if(navButton)navButton.classList.add('active');
+
+  document.querySelectorAll('.nav button').forEach(b=>{
+    b.classList.remove('active');
+  });
+
+  if(button){
+    button.classList.add('active');
+  }else{
+    document.querySelectorAll('.nav button').forEach(navButton=>{
+      const action=navButton.getAttribute('onclick') || '';
+      if(action.includes("showPage('"+id+"'")){
+        navButton.classList.add('active');
+      }
+    });
   }
+
   render();
+
+
 }
 
 function toast(message){
